@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV vs Gas Car Cost Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Vehicle Cost Calculator</h1>
+        <p class="subtitle">Compare annual fuel costs: Gas, Hybrid, and Electric vehicles</p>
+        
+        <div class="calculator-grid">
+            <!-- Gas Car Section -->
+            <div class="card">
+                <h2>⛽ Gas Car</h2>
+                <div class="input-group">
+                    <label for="gasPrice">Gas Price ($/gallon)</label>
+                    <input type="number" id="gasPrice" step="0.01" value="3.50" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="mpg">Miles Per Gallon (MPG)</label>
+                    <input type="number" id="mpg" step="0.1" value="30" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="milesPerYear">Miles Driven Per Year</label>
+                    <input type="number" id="milesPerYear" step="100" value="12000" min="0">
+                </div>
+                <div class="result-box">
+                    <h3>Annual Fuel Cost</h3>
+                    <p class="cost-display" id="gasCost">$0.00</p>
+                    <p class="cost-breakdown" id="gasBreakdown"></p>
+                </div>
+            </div>
+
+            <!-- EV Section -->
+            <div class="card">
+                <h2>⚡ Electric Vehicle</h2>
+                <div class="input-group">
+                    <label for="electricityRate">Electricity Rate ($/kWh)</label>
+                    <input type="number" id="electricityRate" step="0.01" value="0.13" min="0">
+                </div>
+                
+                <!-- Input Method Toggle -->
+                <div class="input-group">
+                    <label>Input Method:</label>
+                    <div class="toggle-buttons">
+                        <button type="button" class="toggle-btn active" id="milesBtn">Miles & Efficiency</button>
+                        <button type="button" class="toggle-btn" id="kwhBtn">Total kWh/Year</button>
+                    </div>
+                </div>
+                
+                <!-- Miles-based inputs -->
+                <div id="milesInputs">
+                    <div class="input-group">
+                        <label for="milesPerKwh">Miles Per kWh (Efficiency)</label>
+                        <input type="number" id="milesPerKwh" step="0.1" value="3.5" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="evMilesPerYear">Miles Driven Per Year</label>
+                        <input type="number" id="evMilesPerYear" step="100" value="12000" min="0">
+                    </div>
+                </div>
+                
+                <!-- kWh-based input -->
+                <div id="kwhInputs" style="display: none;">
+                    <div class="input-group">
+                        <label for="totalKwhPerYear">Total kWh Per Year</label>
+                        <input type="number" id="totalKwhPerYear" step="10" value="3429" min="0">
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>Annual Charging Cost</h3>
+                    <p class="cost-display" id="evCost">$0.00</p>
+                    <p class="cost-breakdown" id="evBreakdown"></p>
+                </div>
+            </div>
+
+            <!-- Hybrid Section -->
+            <div class="card">
+                <h2>🔋 Hybrid Vehicle</h2>
+                <div class="input-group">
+                    <label for="hybridGasPrice">Gas Price ($/gallon)</label>
+                    <input type="number" id="hybridGasPrice" step="0.01" value="3.50" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="hybridMpg">Miles Per Gallon (MPG)</label>
+                    <input type="number" id="hybridMpg" step="0.1" value="50" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="hybridElectricityRate">Electricity Rate ($/kWh)</label>
+                    <input type="number" id="hybridElectricityRate" step="0.01" value="0.13" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="hybridMilesPerKwh">Electric Miles Per kWh</label>
+                    <input type="number" id="hybridMilesPerKwh" step="0.1" value="3.0" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="electricMilesPercent">% of Miles on Electric (%)</label>
+                    <input type="number" id="electricMilesPercent" step="1" value="40" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="hybridMilesPerYear">Miles Driven Per Year</label>
+                    <input type="number" id="hybridMilesPerYear" step="100" value="12000" min="0">
+                </div>
+                <div class="result-box">
+                    <h3>Annual Fuel Cost</h3>
+                    <p class="cost-display" id="hybridCost">$0.00</p>
+                    <p class="cost-breakdown" id="hybridBreakdown"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Section -->
+        <div class="comparison-card">
+            <h2>💰 Cost Comparison</h2>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <h3>Annual Costs</h3>
+                    <div class="cost-comparison">
+                        <p>Gas: <span id="gasAnnualCost">$0.00</span></p>
+                        <p>Hybrid: <span id="hybridAnnualCost">$0.00</span></p>
+                        <p>EV: <span id="evAnnualCost">$0.00</span></p>
+                    </div>
+                </div>
+                <div class="comparison-item">
+                    <h3>Cost Per Mile</h3>
+                    <div class="per-mile-comparison">
+                        <p>Gas: <span id="gasCostPerMile">$0.00</span></p>
+                        <p>Hybrid: <span id="hybridCostPerMile">$0.00</span></p>
+                        <p>EV: <span id="evCostPerMile">$0.00</span></p>
+                    </div>
+                </div>
+                <div class="comparison-item">
+                    <h3>Best Value</h3>
+                    <p class="winner-text" id="bestValue">Calculating...</p>
+                    <p class="savings-display" id="savings">$0.00</p>
+                    <p class="percent-savings" id="percentSavings">0%</p>
+                </div>
+            </div>
+            <div class="comparison-grid" style="margin-top: 20px;">
+                <div class="comparison-item">
+                    <h3>5-Year Total Cost</h3>
+                    <div class="cost-comparison">
+                        <p>Gas: <span id="gasFiveYear">$0.00</span></p>
+                        <p>Hybrid: <span id="hybridFiveYear">$0.00</span></p>
+                        <p>EV: <span id="evFiveYear">$0.00</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="winner-banner" id="winnerBanner"></div>
+        </div>
+
+        <button class="calculate-btn" id="calculateBtn">Calculate Costs</button>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
